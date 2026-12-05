@@ -1,0 +1,10 @@
+{
+    "version": "0.5",
+    "requires": [
+        "catch2/2.13.10#d8541ec3a7e1236ecc46a5952896969e%1678978757.681",
+        "boost/1.86.0#78bd5be42f6cee6c859efae8352346c7%1790854192.835"
+    ],
+    "build_requires": [],
+    "python_requires": [],
+    "config_requires": []
+}
