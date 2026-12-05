@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-05",
+  "os": "Windows",
+  "compiler": "GCC 15.2.0 (MSYS2 MinGW64)",
+  "build_checks": [
+    {
+      "build": "build",
+      "ctest_exit": 0
+    },
+    {
+      "build": "build-release",
+      "ctest_exit": 0
+    },
+    {
+      "build": "build-conan",
+      "ctest_exit": 0
+    }
+  ],
+  "conan": "2.35.0",
+  "boost": "1.86.0",
+  "catch2": "2.13.10",
+  "unit_cases": 20,
+  "unit_assertions": 167,
+  "unit_failures": 0,
+  "cli_checks": 30,
+  "parallel_stress_runs": 50,
+  "line_coverage_percent": 96.6,
+  "covered_lines": 540,
+  "executable_lines": 559,
+  "clang_tidy": "23.1.6: no diagnostics in product and benchmark translation units",
+  "coursework_pages": 30,
+  "user_manual_pages": 8,
+  "remote_ci": "not run: repository not selected",
+  "linux_build": "not run",
+  "suik_integration": "not implemented: source project not provided, applicability unconfirmed"
+}
