@@ -1,0 +1,41 @@
+name: C++ build and tests
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - run: pip install 'conan>=2,<3' ninja
+      - run: conan profile detect --force
+      - run: conan install . -of deps -s build_type=Debug -s compiler.cppstd=23 -c tools.cmake.cmaketoolchain:generator=Ninja --build=missing
+      - run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug "-DCMAKE_TOOLCHAIN_FILE=deps/build/Debug/generators/conan_toolchain.cmake" -DACH_OFFLINE_DEPS=OFF -DACH_COVERAGE=${{ runner.os == 'Linux' && 'ON' || 'OFF' }}
+      - run: cmake --build build --parallel 2
+      - run: ctest --test-dir build --output-on-failure
+      - run: python tools/test_cli.py build/achievements${{ runner.os == 'Windows' && '.exe' || '' }}
+      - if: runner.os == 'Linux'
+        run: python tools/coverage.py
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: coverage
+          path: output/coverage.json
+  clang-tidy:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y clang-tidy-19
+      - run: python tools/bootstrap.py
+      - run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
+      - run: clang-tidy-19 -p build src/manager.cpp src/main.cpp benchmarks/benchmark.cpp --warnings-as-errors='*'
