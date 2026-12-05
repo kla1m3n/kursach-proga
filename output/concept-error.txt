@@ -1,0 +1,21 @@
+docs/concept_error.cpp: In function 'int main()':
+docs/concept_error.cpp:6:22: error: no matching function for call to 'check(NotACriterion, ach::Stats)'
+    6 |     return ach::check(NotACriterion{}, ach::Stats{});
+      |            ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+docs/concept_error.cpp:6:22: note: there is 1 candidate
+In file included from docs/concept_error.cpp:3:
+include/achievements/rules.hpp:65:39: note: candidate 1: 'template<class R>  requires  Criterion<R> constexpr bool ach::check(R, Stats)'
+   65 | template <Criterion R> constexpr bool check(R rule, Stats stats) noexcept { return rule(stats); }
+      |                                       ^~~~~
+include/achievements/rules.hpp:65:39: note: template argument deduction/substitution failed:
+include/achievements/rules.hpp:65:39: note: constraints not satisfied
+include/achievements/rules.hpp: In substitution of 'template<class R>  requires  Criterion<R> constexpr bool ach::check(R, Stats) [with R = NotACriterion]':
+docs/concept_error.cpp:6:22:   required from here
+    6 |     return ach::check(NotACriterion{}, ach::Stats{});
+      |            ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+include/achievements/rules.hpp:27:9:   required for the satisfaction of 'Criterion<R>' [with R = NotACriterion]
+include/achievements/rules.hpp:27:21:   in requirements with 'const R r', 'ach::Stats s' [with R = NotACriterion]
+include/achievements/rules.hpp:28:8: note: the required expression 'r(s)' is invalid
+   28 |     { r(s) } noexcept -> std::same_as<bool>;
+      |       ~^~~
+cc1plus.exe: note: set '-fconcepts-diagnostics-depth=' to at least 2 for more detail
