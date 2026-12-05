@@ -1,0 +1,10 @@
+/build*/
+/third_party/
+/tmp/
+/output/qa/
+/tools/__pycache__/
+*.gcov
+*.gcda
+*.gcno
+state.json
+CMakeUserPresets.json
