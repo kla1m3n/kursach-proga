@@ -56,7 +56,7 @@ def p(text, style=BODY):
     return Paragraph(escape(text), style)
 
 def code(text):
-    return Preformatted(escape(text), CODE, maxLineLength=96)
+    return Preformatted(text, CODE, maxLineLength=96)
 
 def table(data, widths=None):
     items = [[p(str(cell), TABLE_TEXT) for cell in row] for row in data]
@@ -221,7 +221,7 @@ for i, source in enumerate(SOURCES, 1):
         story.append(PageBreak())
         story.append(p("Список использованных источников продолжение", HEADING))
     style = ParagraphStyle(f"source{i}", parent=BODY, firstLineIndent=0, spaceAfter=12,
-                           splitLongWords=True)
+                           splitLongWords=True, alignment=TA_LEFT)
     story.append(p(f"{i}. {source}", style))
 Document(OUT / "coursework.pdf").multiBuild(story)
 
