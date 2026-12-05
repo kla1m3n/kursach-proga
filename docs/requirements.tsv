@@ -1,0 +1,36 @@
+Раздел методички	Требование	Реализация или свидетельство	Статус
+Приложение П, с.79	Achievement: id/name/description/criteria/state	include/achievements/manager.hpp	Реализовано
+Приложение П, с.79	constexpr шаблонные критерии	KillCount<Target>, CompleteWithin<Limit>, rules.hpp	Реализовано
+Приложение П, с.79-80	JSON через Boost.PropertyTree	src/manager.cpp load/save	Проверено локально
+Приложение П, с.79	std::shared_ptr	Store и Manager::active	Реализовано и проверено
+Приложение П, с.79	std::atomic<long>	State, add_kills, set_best	Проверено на восьми потоках
+Приложение П, с.79	100 убийств и одна выдача	Exactly 100 individual kills, Boundary, Parallel counters	Проверено
+Приложение П, с.79	CLI load/event/list	src/main.cpp; tools/test_cli.py	30 проверок CLI
+Раздел 2.1	CMake >=3.24, Conan >=2	CMakeLists.txt, conanfile.py	Проверено на Windows GCC
+Раздел 1.3, 2.1	Сборка Windows и Linux	.github/workflows/ci.yml	Windows проверен; Linux требует запуска
+Раздел 1.3, 4.2	Git и >=30 осмысленных коммитов	Локальная история проекта, git log	30 тематических коммитов; публикация ожидает репозитория
+Раздел 1.3, 2.1	Проходящий CI и clang-tidy	Workflow и output/clang-tidy.txt	Локальный анализ проверен; удалённый CI не запускался
+Раздел 2.2	constexpr/consteval/static_assert	id_hash, valid_id, saturating_add, valid_definitions	Реализовано
+Раздел 2.2	std::tuple + std::apply	Каталог definitions и make_store	Реализовано
+Раздел 2.2	std::format	Вывод CLI и бенчмарка	Реализовано
+Раздел 2.3	>=3 концепта и requires	Criterion, KillEventLike, IterableStore	Проверено static_assert
+Раздел 2.3	Пример ошибки концепта	docs/concept_error.cpp, output/concept-error.txt	Отдельный намеренно ошибочный пример
+Раздел 2.4	Свой vector + list/hash map	vector.hpp, list.hpp	Реализовано
+Раздел 2.4	Итераторы и range-for	Указатели MyVector и итератор MyList	Проверено концептами и тестами
+Раздел 2.4	Boost для ключей	boost::hash<string> при загрузке	Реализовано
+Раздел 2.4, 2.6	Бенчмарки 1000+ объектов	benchmarks, output/benchmark.csv	10000 элементов, 5 прогонов
+Раздел 2.5	Свои unique/shared/weak, deleter	pointers.hpp; tests/test_support.cpp	Реализовано с явно ограниченной семантикой
+Раздел 2.5	RAII и проверки освобождения	Counted::live, deleter, глобальный outstanding new/delete	Проверен баланс обычных new/delete; не полный анализ системных утечек
+Раздел 2.6	Два аллокатора и allocator_traits	ArenaResource, PoolResource, ResourceAllocator	Реализовано
+Раздел 2.6	Число malloc/new вызовов	Глобальный счётчик обычных new в benchmark	Не измеряет все malloc и aligned new
+Раздел 2.7	Многопоточный инструмент	Параллельная обработка событий, jthread/latch в тестах	Адаптировано под приложение П
+Раздел 2.7	BMP и операции изображения	Не относятся к Achievements; исходник Suik не выдан	Уточнить применимость у преподавателя
+Раздел 2.8	PIMPL и expected/optional/variant	Manager, Result, find, Event	Реализовано
+Раздел 1.3, 4.2	Catch2 и покрытие >=70%	output/unit-tests.xml; output/coverage.json	Фактическое покрытие в отчёте gcov
+Раздел 4.1	Записка 25-40 страниц	output/coursework.pdf	Объём проверен, см. output/page-audit.json
+Раздел 1.3	Руководство >=8 страниц	output/user_manual.pdf	8 страниц, объём проверен
+Раздел 4.1	>=5 источников	Список литературы записки	Проверены официальные документы и cppreference
+Раздел 4.2	README и настройки анализа	README.md, .clang-format, .clang-tidy	Добавлено
+Приложение П, с.80	MIT	LICENSE	Добавлено
+Раздел 1.2	Адаптация Suik.dll	Исходники отсутствуют, необходимость не установлена	Уточнить у преподавателя
+Раздел 4.3	Очная демонстрация	Сценарий в docs/defense.txt	Выполняется студентом на защите
