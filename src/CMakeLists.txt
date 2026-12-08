@@ -1,0 +1,5 @@
+add_library(achievements_lib manager.cpp persistence/json_store.cpp)
+add_library(ach::library ALIAS achievements_lib)
+target_include_directories(achievements_lib PUBLIC "${PROJECT_SOURCE_DIR}/include")
+target_link_libraries(achievements_lib PUBLIC ach_options Threads::Threads PRIVATE ach_boost)
+target_compile_definitions(achievements_lib PRIVATE BOOST_BIND_GLOBAL_PLACEHOLDERS)

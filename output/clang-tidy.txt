@@ -1,5 +1,6 @@
-[1/4] Processing file C:\Users\kla1m3n\Desktop\TPU\PROGA KURSACH\src\manager.cpp.
-[2/4] Processing file C:\Users\kla1m3n\Desktop\TPU\PROGA KURSACH\src\main.cpp.
-[3/4] Processing file C:\Users\kla1m3n\Desktop\TPU\PROGA KURSACH\benchmarks\benchmark.cpp.
-[4/4] (1/2) Processing file C:\Users\kla1m3n\Desktop\TPU\PROGA KURSACH\benchmarks\allocation_counter.cpp.
-[4/4] (2/2) Processing file C:\Users\kla1m3n\Desktop\TPU\PROGA KURSACH\benchmarks\allocation_counter.cpp.
+[1/6] Processing file C:\Users\kla1m3n\Desktop\TPU\PROGA KURSACH\src\manager.cpp.
+[2/6] Processing file C:\Users\kla1m3n\Desktop\TPU\PROGA KURSACH\src\persistence\json_store.cpp.
+[3/6] Processing file C:\Users\kla1m3n\Desktop\TPU\PROGA KURSACH\apps\cli\main.cpp.
+[4/6] Processing file C:\Users\kla1m3n\Desktop\TPU\PROGA KURSACH\apps\cli\command_line.cpp.
+[5/6] Processing file C:\Users\kla1m3n\Desktop\TPU\PROGA KURSACH\benchmarks\benchmark.cpp.
+[6/6] Processing file C:\Users\kla1m3n\Desktop\TPU\PROGA KURSACH\support\allocation_counter.cpp.

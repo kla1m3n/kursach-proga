@@ -5,7 +5,6 @@
 #include <iterator>
 #include <limits>
 #include <string_view>
-#include <tuple>
 
 namespace ach {
 struct Stats {
@@ -13,6 +12,7 @@ struct Stats {
     long best_seconds = 0; // 0 means no completed level.
 };
 
+// Target известен при компиляции; Stats может прийти уже во время игры.
 template <long Target> struct KillCount {
     static_assert(Target > 0);
     constexpr bool operator()(Stats s) const noexcept { return s.kills >= Target; }
@@ -67,20 +67,6 @@ struct Definition {
     std::string_view id, name, description, criteria;
     bool (*evaluate)(Stats) noexcept;
 };
-inline constexpr auto definitions =
-    std::make_tuple(Definition{"first_kill", "First blood", "Defeat one enemy", "KillCount >= 1",
-                               +[](Stats s) noexcept { return check(KillCount<1>{}, s); }},
-                    Definition{"killer_100", "Killer", "Defeat 100 enemies", "KillCount >= 100",
-                               +[](Stats s) noexcept { return check(KillCount<100>{}, s); }},
-                    Definition{"speedrunner", "Speedrunner", "Complete a level in 120 seconds",
-                               "CompleteWithin <= 120",
-                               +[](Stats s) noexcept { return check(CompleteWithin<120>{}, s); }});
-consteval bool valid_definitions() {
-    bool ok = true;
-    std::apply([&](auto... d) { ((ok = ok && valid_id(d.id)), ...); }, definitions);
-    return ok;
-}
-static_assert(valid_definitions());
 static_assert(Criterion<KillCount<100>> && !Criterion<int>);
 static_assert(check(KillCount<100>{}, Stats{100, 0}));
 static_assert(!check(KillCount<100>{}, Stats{99, 0}));

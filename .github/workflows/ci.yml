@@ -38,4 +38,4 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y clang-tidy-19
       - run: python tools/bootstrap.py
       - run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
-      - run: clang-tidy-19 -p build src/manager.cpp src/main.cpp benchmarks/benchmark.cpp --warnings-as-errors='*'
+      - run: clang-tidy-19 -p build src/manager.cpp src/persistence/json_store.cpp apps/cli/main.cpp apps/cli/command_line.cpp benchmarks/benchmark.cpp support/allocation_counter.cpp --warnings-as-errors='*'

@@ -107,13 +107,15 @@ def arrow(drawing, x1, y1, x2, y2):
 
 def architecture():
     d = Drawing(TEXT_WIDTH, 112)
-    labels = ["CLI / tests", "Manager", "Achievement", "JSON file"]
+    labels = ["CLI / tests", "Manager", "JSON store", "JSON file"]
     for i, label in enumerate(labels):
         x = i * 120
         d.add(Rect(x, 58, 103, 36, fillColor=colors.HexColor("#f4f4f4"), strokeColor=colors.black))
         d.add(String(x+51, 72, label, fontName="TNR", fontSize=12, textAnchor="middle"))
         if i < 3: arrow(d, x+103, 76, x+119, 76)
-    d.add(String(0, 24, "Event -> counters -> rule -> one-time unlock -> save", fontName="Mono", fontSize=10))
+    arrow(d, 171, 58, 171, 34)
+    d.add(Rect(120, 8, 103, 26, fillColor=colors.HexColor("#f4f4f4"), strokeColor=colors.black))
+    d.add(String(171, 17, "Achievement", fontName="TNR", fontSize=12, textAnchor="middle"))
     return d
 
 def cas():
@@ -146,10 +148,26 @@ def extra(tag, manual=False):
     if tag == "json":
         return [code('{"achievements": [{\n  "id": "killer_100", "name": "Killer",\n  "description": "Defeat 100 enemies",\n  "criteria": "KillCount >= 100",\n  "state": {"kills": "42", "best_seconds": "0",\n            "unlocked": "false", "unlock_count": "0"}\n}]}')]
     if tag == "coverage":
-        data = [["Файл", "Покрыто / всего", "%"]]
+        data = [["Модуль", "Покрыто / всего", "%"]]
+        modules = defaultdict(lambda: [0, 0])
         for r in coverage["files"]:
-            data.append([r["file"].replace("include/achievements/", ""),
-                         f'{r["covered"]} / {r["total"]}', r["percent"]])
+            name = r["file"]
+            if "/containers/" in name:
+                module = "Контейнеры"
+            elif "/memory/" in name:
+                module = "Память и указатели"
+            elif name.startswith("include/"):
+                module = "Модель, каталог и правила"
+            elif name.startswith("src/persistence/"):
+                module = "JSON-хранилище"
+            elif name.startswith("apps/"):
+                module = "Консольный интерфейс"
+            else:
+                module = "Менеджер"
+            modules[module][0] += r["covered"]
+            modules[module][1] += r["total"]
+        for module, (covered, total) in modules.items():
+            data.append([module, f"{covered} / {total}", round(100 * covered / total, 2)])
         data.append(["Всего", f'{coverage["covered"]} / {coverage["total"]}', coverage["percent"]])
         return [p("Таблица 2 - Покрытие исполняемых строк gcov", CAPTION), table(data, [300, 100, TEXT_WIDTH-400])]
     if tag == "benchmark_table":

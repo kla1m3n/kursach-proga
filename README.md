@@ -74,7 +74,7 @@ cmake --build build-release --parallel 4
 .\build-release\ach_benchmark.exe | Set-Content -Encoding utf8 output/benchmark.csv
 ```
 
-Покрытие измеряется gcov по исполняемым строкам `src` и `include/achievements`.
+Покрытие измеряется gcov по исполняемым строкам `src`, `apps/cli` и `include/achievements`.
 Скрипт объединяет строки из разных единиц трансляции, исключает тестовый и сторонний
 код и завершает работу с ошибкой при результате ниже 70%. Это покрытие строк,
 не всех ветвей, шаблонных типов и возможных состояний потоков.
@@ -86,21 +86,43 @@ cmake --build build-release --parallel 4
 
 ## Где читать код
 
-| Файл | Назначение |
+Начни с [карты проекта и пошагового разбора](docs/architecture.txt).
+В ней объяснены зависимости модулей, CMake и путь события через функции.
+
+| Каталог или файл | Назначение |
 |---|---|
-| `include/achievements/rules.hpp` | правила, концепты, метаданные и static_assert |
-| `include/achievements/manager.hpp` | публичный API, Achievement и State |
-| `src/manager.cpp` | события, атомики, блокировки и JSON |
-| `src/main.cpp` | команды, проверка ввода, интерактивный режим |
-| `include/achievements/vector.hpp` | собственный динамический массив |
-| `include/achievements/list.hpp` | список с двунаправленным итератором |
-| `include/achievements/memory.hpp` | Arena, Pool и адаптер аллокатора |
-| `include/achievements/pointers.hpp` | учебные unique/shared/weak указатели |
-| `tests` | unit-тесты Catch2 |
-| `tools` | загрузка зависимостей, CLI-тесты, покрытие и документация |
-| `docs/defense.txt` | последовательный разбор и вопросы для защиты |
-| `docs/requirements.tsv` | сопоставление методички с файлами и проверками |
-| `output` | записка, руководство и фактические результаты проверок |
+| `apps/cli/main.cpp` | точка входа, вызывает `cli::run` |
+| `apps/cli/command_line.cpp` | команды, ввод чисел, сообщения и shell |
+| `include/achievements/manager.hpp` | публичный API менеджера |
+| `include/achievements/achievement.hpp` | Achievement, атомарный State и обычный View |
+| `include/achievements/event.hpp` | события Kill и Complete |
+| `include/achievements/result.hpp` | результат операции или ошибка |
+| `include/achievements/rules.hpp` | общие правила, концепты и constexpr-функции |
+| `include/achievements/catalog.hpp` | конкретные достижения и их метаданные |
+| `src/manager.cpp` | счётчики, однократная выдача, владение и синхронизация |
+| `src/persistence/json_store.cpp` | чтение, проверка и запись JSON |
+| `include/achievements/containers` | собственные вектор и список |
+| `include/achievements/memory` | пул, арена и учебные указатели |
+| `tests` | отдельные тесты менеджера, правил, контейнеров и памяти |
+| `support` | общий счётчик выделений для тестов и бенчмарка |
+| `benchmarks` | измерения времени и выделений |
+| `cmake` | зависимости и параметры компиляции |
+| `tools` | проверочные и документирующие скрипты |
+| `docs/defense.txt` | упражнения и план защиты |
+| `docs/requirements.tsv` | сопоставление методички с реализацией |
+| `output` | документы и фактические результаты проверок |
+
+Корневой CMake подключает компоненты через `add_subdirectory`; каждый компонент
+описывает свои исходники и зависимости. `ach::library` - псевдоним `achievements_lib`.
+Готовые exe остаются в корне папки сборки, поэтому команды запуска сохраняются.
+
+Для сборки только приложения добавь `-DACH_TESTS=OFF -DACH_BENCHMARKS=OFF`.
+В таком режиме не нужны Catch2 и инструментирование глобальных `new/delete`.
+
+Основа организации: [CMake tutorial](https://cmake.org/cmake/help/latest/guide/tutorial/Getting%20Started%20with%20CMake.html)
+и [C++ Core Guidelines, Source files](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#sf-source-files).
+Разделение по обязанностям выбрано для данного проекта; единственного обязательного
+дерева каталогов для всех C++-программ нет.
 
 ## Ограничения и статус сдачи
 
@@ -128,7 +150,8 @@ Workflow `.github/workflows/ci.yml` подготовлен для Windows и Lin
 
 - [Пояснительная записка, 30 страниц](output/coursework.pdf).
 - [Руководство пользователя, 8 страниц](output/user_manual.pdf).
-- [Разбор кода и подготовка к защите](docs/defense.txt).
+- [Структура и пошаговое объяснение кода](docs/architecture.txt).
+- [Подготовка к защите](docs/defense.txt).
 - [Что ещё требуется для окончательной сдачи](docs/next_steps.txt).
 
 Тексты доступны отдельно в `output/*_text.txt`, исходник содержания - в

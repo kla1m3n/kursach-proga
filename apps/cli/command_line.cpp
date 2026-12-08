@@ -1,3 +1,4 @@
+#include "command_line.hpp"
 #include "achievements/manager.hpp"
 #include <charconv>
 #include <format>
@@ -6,6 +7,7 @@
 #include <string>
 #include <vector>
 
+namespace ach::cli {
 namespace {
 void usage() {
     std::cout << "Achievements manager\n"
@@ -73,7 +75,7 @@ void command(ach::Manager &manager, const std::vector<std::string> &args,
         throw std::runtime_error("Unknown command or invalid arguments; use help");
 }
 } // namespace
-int main(int argc, char **argv) {
+int run(int argc, char **argv) {
     try {
         std::filesystem::path state = "state.json";
         int first = 1;
@@ -119,3 +121,5 @@ int main(int argc, char **argv) {
         return 1;
     }
 }
+
+} // namespace ach::cli

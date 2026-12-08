@@ -17,10 +17,19 @@ destination.mkdir(parents=True, exist_ok=True)
 for stale in destination.glob("*.gcov.json.gz"):
     stale.unlink()
 lines = {}
-for note in build.rglob("*.gcno"):
-    # Benchmark and test implementations are not part of product coverage.
-    if "ach_tests.dir" not in str(note) and "achievements" not in str(note):
+commands = json.loads((build / "compile_commands.json").read_text(encoding="utf-8"))
+for entry in commands:
+    source = Path(entry["file"]).resolve()
+    name = source.relative_to(root).as_posix()
+    # Read only current targets, so a previous layout's gcno cannot inflate coverage.
+    if not name.startswith(("src/", "apps/cli/", "tests/")):
         continue
+    output = Path(entry["output"])
+    if not output.is_absolute():
+        output = Path(entry["directory"]) / output
+    note = output.with_suffix(".gcno")
+    if not note.exists():
+        raise SystemExit("No coverage notes for " + name + "; rebuild with ACH_COVERAGE=ON")
     p = subprocess.run([args.gcov, "--json-format", str(note)], cwd=destination,
                        capture_output=True, text=True)
     if p.returncode:
@@ -33,7 +42,7 @@ for archive in destination.glob("*.gcov.json.gz"):
         if not path.is_relative_to(root):
             continue
         name = path.relative_to(root).as_posix()
-        if not (name.startswith("include/achievements/") or name.startswith("src/")):
+        if not name.startswith(("include/achievements/", "src/", "apps/cli/")):
             continue
         per_file = lines.setdefault(name, {})
         for line in item["lines"]:
@@ -44,6 +53,8 @@ if not lines:
 report = []
 for name, counts in sorted(lines.items()):
     total = len(counts)
+    if not total:
+        continue  # Declaration-only headers have no executable lines to cover.
     hit = sum(count > 0 for count in counts.values())
     report.append({"file": name, "covered": hit, "total": total, "percent": round(100 * hit / total, 2)})
 total = sum(r["total"] for r in report)

@@ -1,8 +1,8 @@
-#include "achievements/list.hpp"
+#include "ach_test_support/allocation_counter.hpp"
+#include "achievements/containers/list.hpp"
+#include "achievements/containers/vector.hpp"
 #include "achievements/manager.hpp"
-#include "achievements/memory.hpp"
-#include "achievements/vector.hpp"
-#include "allocation_counter.hpp"
+#include "achievements/memory/resources.hpp"
 #include <atomic>
 #include <chrono>
 #include <cstdlib>

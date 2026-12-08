@@ -1,26 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuites>
-  <testsuite name="ach_tests.exe" errors="0" failures="0" tests="167" hostname="tbd" time="0.059" timestamp="2026-12-05T04:40:13Z">
-    <testcase classname="ach_tests.exe.global" name="Rules constexpr utilities and concepts" time="0.000" status="run"/>
+  <testsuite name="ach_tests.exe" errors="0" failures="0" tests="167" hostname="tbd" time="0.147" timestamp="2026-12-08T03:43:09Z">
+    <testcase classname="ach_tests.exe.global" name="Arena pool alignment oversized allocation and exhaustion" time="0.005" status="run"/>
+    <testcase classname="ach_tests.exe.global" name="Unique ownership transfer and custom deleter" time="0.000" status="run"/>
+    <testcase classname="ach_tests.exe.global" name="Shared weak refcount move reset and final destruction" time="0.000" status="run"/>
+    <testcase classname="ach_tests.exe.global" name="Shared pointer copies can live in different threads" time="0.006" status="run"/>
+    <testcase classname="ach_tests.exe.global" name="RAII returns all tracked ordinary allocations" time="0.006" status="run"/>
     <testcase classname="ach_tests.exe.global" name="Vector growth copy move iterators and lifetime" time="0.000" status="run"/>
     <testcase classname="ach_tests.exe.global" name="Vector reallocation strong guarantee for throwing copy" time="0.000" status="run"/>
     <testcase classname="ach_tests.exe.global" name="List bidirectional traversal erase and pool allocator" time="0.000" status="run"/>
-    <testcase classname="ach_tests.exe.global" name="Arena pool alignment oversized allocation and exhaustion" time="0.002" status="run"/>
-    <testcase classname="ach_tests.exe.global" name="Unique ownership transfer and custom deleter" time="0.000" status="run"/>
-    <testcase classname="ach_tests.exe.global" name="Shared weak refcount move reset and final destruction" time="0.000" status="run"/>
-    <testcase classname="ach_tests.exe.global" name="Shared pointer copies can live in different threads" time="0.001" status="run"/>
-    <testcase classname="ach_tests.exe.global" name="RAII returns all tracked ordinary allocations" time="0.002" status="run"/>
+    <testcase classname="ach_tests.exe.global" name="Rules constexpr utilities and concepts" time="0.000" status="run"/>
     <testcase classname="ach_tests.exe.global" name="Catalog and lookup" time="0.000" status="run"/>
     <testcase classname="ach_tests.exe.global" name="Boundary 99 100 101 and exactly one unlock" time="0.000" status="run"/>
     <testcase classname="ach_tests.exe.global" name="Exactly 100 individual kills" time="0.000" status="run"/>
     <testcase classname="ach_tests.exe.global" name="Speed rule boundaries and best time" time="0.000" status="run"/>
     <testcase classname="ach_tests.exe.global" name="Invalid events and saturation" time="0.000" status="run"/>
-    <testcase classname="ach_tests.exe.global" name="Parallel counters notifications snapshots" time="0.008" status="run"/>
-    <testcase classname="ach_tests.exe.global" name="Round trip replacement and shared lifetime" time="0.008" status="run"/>
-    <testcase classname="ach_tests.exe.global" name="Errors preserve live state" time="0.005" status="run"/>
-    <testcase classname="ach_tests.exe.global" name="Reject corrupt schema and inconsistent state" time="0.017" status="run"/>
-    <testcase classname="ach_tests.exe.global" name="Legacy optional fields" time="0.001" status="run"/>
-    <testcase classname="ach_tests.exe.global" name="Concurrent save produces loadable state" time="0.014" status="run"/>
+    <testcase classname="ach_tests.exe.global" name="Parallel counters notifications snapshots" time="0.019" status="run"/>
+    <testcase classname="ach_tests.exe.global" name="Round trip replacement and shared lifetime" time="0.010" status="run"/>
+    <testcase classname="ach_tests.exe.global" name="Errors preserve live state" time="0.013" status="run"/>
+    <testcase classname="ach_tests.exe.global" name="Reject corrupt schema and inconsistent state" time="0.052" status="run"/>
+    <testcase classname="ach_tests.exe.global" name="Legacy optional fields" time="0.004" status="run"/>
+    <testcase classname="ach_tests.exe.global" name="Concurrent save produces loadable state" time="0.029" status="run"/>
     <system-out/>
     <system-err/>
   </testsuite>

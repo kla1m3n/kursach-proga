@@ -1,56 +1,74 @@
 {
   "metric": "GCC gcov executable line coverage (union of instantiated project lines)",
-  "covered": 540,
-  "total": 559,
-  "percent": 96.6,
+  "covered": 577,
+  "total": 603,
+  "percent": 95.69,
   "files": [
     {
-      "file": "include/achievements/list.hpp",
-      "covered": 50,
-      "total": 53,
-      "percent": 94.34
+      "file": "apps/cli/command_line.cpp",
+      "covered": 91,
+      "total": 92,
+      "percent": 98.91
     },
     {
-      "file": "include/achievements/manager.hpp",
+      "file": "apps/cli/main.cpp",
+      "covered": 1,
+      "total": 1,
+      "percent": 100.0
+    },
+    {
+      "file": "include/achievements/achievement.hpp",
       "covered": 3,
       "total": 3,
       "percent": 100.0
     },
     {
-      "file": "include/achievements/memory.hpp",
+      "file": "include/achievements/catalog.hpp",
+      "covered": 3,
+      "total": 3,
+      "percent": 100.0
+    },
+    {
+      "file": "include/achievements/containers/list.hpp",
+      "covered": 50,
+      "total": 53,
+      "percent": 94.34
+    },
+    {
+      "file": "include/achievements/containers/vector.hpp",
+      "covered": 75,
+      "total": 78,
+      "percent": 96.15
+    },
+    {
+      "file": "include/achievements/memory/resources.hpp",
       "covered": 47,
       "total": 47,
       "percent": 100.0
     },
     {
-      "file": "include/achievements/pointers.hpp",
+      "file": "include/achievements/memory/smart_pointers.hpp",
       "covered": 74,
       "total": 77,
       "percent": 96.1
     },
     {
       "file": "include/achievements/rules.hpp",
-      "covered": 23,
-      "total": 25,
-      "percent": 92.0
-    },
-    {
-      "file": "include/achievements/vector.hpp",
-      "covered": 75,
-      "total": 78,
-      "percent": 96.15
-    },
-    {
-      "file": "src/main.cpp",
-      "covered": 91,
-      "total": 92,
-      "percent": 98.91
+      "covered": 20,
+      "total": 22,
+      "percent": 90.91
     },
     {
       "file": "src/manager.cpp",
-      "covered": 177,
-      "total": 184,
-      "percent": 96.2
+      "covered": 98,
+      "total": 104,
+      "percent": 94.23
+    },
+    {
+      "file": "src/persistence/json_store.cpp",
+      "covered": 115,
+      "total": 123,
+      "percent": 93.5
     }
   ]
 }

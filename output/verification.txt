@@ -3,32 +3,32 @@ Test project C:/Users/kla1m3n/Desktop/TPU/PROGA KURSACH/build
     Start 1: unit
 1/2 Test #1: unit .............................   Passed    0.13 sec
     Start 2: cli
-2/2 Test #2: cli ..............................   Passed    1.48 sec
+2/2 Test #2: cli ..............................   Passed    1.29 sec
 
 100% tests passed, 0 tests failed out of 2
 
-Total Test time (real) =   1.62 sec
+Total Test time (real) =   1.44 sec
 
 $ ctest --test-dir build-release --output-on-failure
 Test project C:/Users/kla1m3n/Desktop/TPU/PROGA KURSACH/build-release
     Start 1: unit
 1/2 Test #1: unit .............................   Passed    0.13 sec
     Start 2: cli
-2/2 Test #2: cli ..............................   Passed    1.41 sec
+2/2 Test #2: cli ..............................   Passed    1.23 sec
 
 100% tests passed, 0 tests failed out of 2
 
-Total Test time (real) =   1.56 sec
+Total Test time (real) =   1.39 sec
 
 $ ctest --test-dir build-conan --output-on-failure
 Test project C:/Users/kla1m3n/Desktop/TPU/PROGA KURSACH/build-conan
     Start 1: unit
-1/2 Test #1: unit .............................   Passed    0.11 sec
+1/2 Test #1: unit .............................   Passed    0.10 sec
     Start 2: cli
-2/2 Test #2: cli ..............................   Passed    1.36 sec
+2/2 Test #2: cli ..............................   Passed    1.28 sec
 
 100% tests passed, 0 tests failed out of 2
 
-Total Test time (real) =   1.48 sec
+Total Test time (real) =   1.39 sec
 
 CLI: 30 checks passed
