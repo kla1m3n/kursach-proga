@@ -48,5 +48,15 @@ result = {
     "remote_ci": "not run: repository not selected", "linux_build": "not run",
     "suik_integration": "not implemented: source project not provided, applicability unconfirmed",
 }
+ci_path = root / "output/ci-status.json"
+if ci_path.exists():
+    ci = json.loads(ci_path.read_text(encoding="utf-8"))
+    required_jobs = {"build (ubuntu-24.04)", "build (windows-latest)", "clang-tidy"}
+    passed_jobs = {job["name"] for job in ci["jobs"] if job["conclusion"] == "success"}
+    if ci["conclusion"] == "success" and required_jobs <= passed_jobs:
+        # Evidence for the recorded commit, not a claim about a future HEAD.
+        result["remote_ci"] = "passed: " + ci["run_url"]
+        result["linux_build"] = "passed: ubuntu-24.04 via Conan/CMake/CTest"
+        result["ci_tested_commit"] = ci["tested_commit"]
 (root / "output/validation.json").write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
 print(json.dumps(result, indent=2, ensure_ascii=False))

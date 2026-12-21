@@ -141,15 +141,20 @@ Boost.PropertyTree записывает числа и bool строками; з�
 следует уточнить у преподавателя. Общий пример обработки BMP из раздела 2.7 не включён:
 для варианта 15 многопоточность реализована на событиях достижений согласно приложению П.
 
-Workflow `.github/workflows/ci.yml` подготовлен для Windows и Linux и clang-tidy.
-Удалённый репозиторий не выбран, запуск GitHub Actions ещё не подтверждён.
-Не представляй наличие YAML-файла как прошедший CI. Проверка Linux требует Linux-стенда
-или фактического запуска workflow после публикации. Локальные результаты - в `output`.
+Проект опубликован: [GitHub](https://github.com/kla1m3n/kursach-proga).
+[Подтверждённый запуск CI](https://github.com/kla1m3n/kursach-proga/actions/runs/50741352128)
+успешно выполнил сборку и тесты Windows и Linux через Conan/CMake и анализ clang-tidy.
+Проверенная версия исходников и задания записаны в `output/ci-status.json`.
+Локальные измерения Windows хранятся отдельно в `output`; их процент покрытия
+не выдаётся за измерение Linux.
 
 ## Документы для сдачи и обучения
 
 - [Пояснительная записка, 30 страниц](output/coursework.pdf).
 - [Руководство пользователя, 8 страниц](output/user_manual.pdf).
+- [Презентация по шаблону ИШИТР, 10 слайдов](output/achievements-defense.pptx).
+- [Текст выступления примерно на 6 минут](output/defense_speech.pdf).
+- [Редактируемый текст выступления](output/defense_speech.txt).
 - [Структура и пошаговое объяснение кода](docs/architecture.txt).
 - [Подготовка к защите](docs/defense.txt).
 - [Что ещё требуется для окончательной сдачи](docs/next_steps.txt).
@@ -159,5 +164,9 @@ Workflow `.github/workflows/ci.yml` подготовлен для Windows и Lin
 с установленным `reportlab`. На Windows используются Times New Roman и Consolas.
 Повторная генерация берёт результаты из актуальных CSV и JSON в `output`.
 Изменение текста не меняет PDF автоматически: после правки нужно запустить генератор.
+
+Содержание слайдов и заметок хранится в `tools/presentation_content.json`.
+`python tools/build_defense_speech.py` обновляет текст выступления и его PDF.
+В PowerPoint текст для каждого слайда находится в заметках докладчика.
 
 Лицензия собственного кода: MIT.

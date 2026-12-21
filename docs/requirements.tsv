@@ -7,9 +7,9 @@
 Приложение П, с.79	100 убийств и одна выдача	Exactly 100 individual kills, Boundary, Parallel counters	Проверено
 Приложение П, с.79	CLI load/event/list	apps/cli/command_line.cpp; tools/test_cli.py	30 проверок CLI
 Раздел 2.1	CMake >=3.24, Conan >=2	CMakeLists.txt, conanfile.py	Проверено на Windows GCC
-Раздел 1.3, 2.1	Сборка Windows и Linux	.github/workflows/ci.yml	Windows проверен; Linux требует запуска
-Раздел 1.3, 4.2	Git и >=30 осмысленных коммитов	Локальная история проекта, git log	Не менее 30 тематических коммитов; публикация ожидает репозитория
-Раздел 1.3, 2.1	Проходящий CI и clang-tidy	Workflow и output/clang-tidy.txt	Локальный анализ проверен; удалённый CI не запускался
+Раздел 1.3, 2.1	Сборка Windows и Linux	.github/workflows/ci.yml	Windows и Linux: успешный GitHub Actions, запуск 50741352128
+Раздел 1.3, 4.2	Git и >=30 осмысленных коммитов	Локальная история проекта, git log	Более 30 тематических коммитов; опубликовано github.com/kla1m3n/kursach-proga
+Раздел 1.3, 2.1	Проходящий CI и clang-tidy	Workflow и output/clang-tidy.txt	Windows/Linux и clang-tidy: успешный CI, output/ci-status.json
 Раздел 2.2	constexpr/consteval/static_assert	id_hash, valid_id, saturating_add, valid_definitions	Реализовано
 Раздел 2.2	std::tuple + std::apply	Каталог definitions и make_store	Реализовано
 Раздел 2.2	std::format	Вывод CLI и бенчмарка	Реализовано
@@ -34,4 +34,4 @@
 Приложение П, с.80	MIT	LICENSE	Добавлено
 Раздел 1.2	Адаптация Suik.dll	Исходники отсутствуют, необходимость не установлена	Уточнить у преподавателя
 Раздел 4.3	Очная демонстрация	Сценарий в docs/defense.txt	Выполняется студентом на защите
-Система оценки, с.2	Презентация для защиты	Файла презентации в проекте нет	Не подготовлена
+Система оценки, с.2	Презентация для защиты	output/achievements-defense.pptx; output/defense_speech.pdf	10 слайдов по шаблону ИШИТР; доклад примерно на 6 минут

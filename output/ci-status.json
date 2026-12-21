@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/kla1m3n/kursach-proga",
+  "tested_commit": "748db8f1a812c0cb1fa8c4b9f3fb98ecf645a967",
+  "run_id": 50741352128,
+  "run_url": "https://github.com/kla1m3n/kursach-proga/actions/runs/50741352128",
+  "conclusion": "success",
+  "verified_date": "2026-12-21",
+  "jobs": [
+    {"id": 156577067641, "name": "build (ubuntu-24.04)", "conclusion": "success"},
+    {"id": 156577068245, "name": "build (windows-latest)", "conclusion": "success"},
+    {"id": 156577068076, "name": "clang-tidy", "conclusion": "success"}
+  ]
+}

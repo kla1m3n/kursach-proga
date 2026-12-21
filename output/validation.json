@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-21",
   "os": "Windows",
   "compiler": "GCC 15.2.0 (MSYS2 MinGW64)",
   "build_checks": [
@@ -30,7 +30,8 @@
   "clang_tidy": "passed: see output/clang-tidy.txt",
   "coursework_pages": 30,
   "user_manual_pages": 8,
-  "remote_ci": "not run: repository not selected",
-  "linux_build": "not run",
-  "suik_integration": "not implemented: source project not provided, applicability unconfirmed"
+  "remote_ci": "passed: https://github.com/kla1m3n/kursach-proga/actions/runs/50741352128",
+  "linux_build": "passed: ubuntu-24.04 via Conan/CMake/CTest",
+  "suik_integration": "not implemented: source project not provided, applicability unconfirmed",
+  "ci_tested_commit": "748db8f1a812c0cb1fa8c4b9f3fb98ecf645a967"
 }
