@@ -8,3 +8,4 @@
 *.gcno
 state.json
 CMakeUserPresets.json
+/README.md
