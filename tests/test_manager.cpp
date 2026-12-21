@@ -46,10 +46,13 @@ TEST_CASE("Boundary 99 100 101 and exactly one unlock") {
 TEST_CASE("Exactly 100 individual kills") {
     ach::Manager m;
     long notifications = 0;
-    for (int i = 0; i < 100; ++i)
-        for (auto &id : *m.event(ach::Kill{}))
+    for (int i = 0; i < 100; ++i) {
+        // Keep the expected/vector alive on GCC 13 as well as newer C++23 compilers.
+        auto result = m.event(ach::Kill{});
+        for (const auto &id : *result)
             if (id == "killer_100")
                 ++notifications;
+    }
     REQUIRE(notifications == 1);
     REQUIRE(m.find("killer_100")->unlock_count == 1);
 }

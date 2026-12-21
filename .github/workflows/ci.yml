@@ -36,6 +36,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: sudo apt-get update && sudo apt-get install -y clang-tidy-19
-      - run: python tools/bootstrap.py
-      - run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
+      - run: pip install 'conan>=2,<3' ninja
+      - run: conan profile detect --force
+      - run: conan install . -of deps -s build_type=Debug -s compiler.cppstd=23 -c tools.cmake.cmaketoolchain:generator=Ninja --build=missing
+      - run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug "-DCMAKE_TOOLCHAIN_FILE=deps/build/Debug/generators/conan_toolchain.cmake" -DACH_OFFLINE_DEPS=OFF
       - run: clang-tidy-19 -p build src/manager.cpp src/persistence/json_store.cpp apps/cli/main.cpp apps/cli/command_line.cpp benchmarks/benchmark.cpp support/allocation_counter.cpp --warnings-as-errors='*'
